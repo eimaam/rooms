@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion';
+import { motion } from 'motion/react';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 // fixing type issue... simple re-export with type assertion to fix className issue

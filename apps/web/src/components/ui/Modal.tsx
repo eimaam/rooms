@@ -1,8 +1,8 @@
 import React from 'react';
 import { Modal as AntModal } from 'antd';
 import type { ModalProps as AntModalProps } from 'antd';
-import { motion, AnimatePresence } from 'framer-motion';
-import type { Variants, Transition } from 'framer-motion';
+import { motion, AnimatePresence } from 'motion/react';
+import type { Variants, Transition } from 'motion/react';
 import { X } from 'lucide-react';
 import { Button } from './Button';
 import { cn } from '@/lib/utils';

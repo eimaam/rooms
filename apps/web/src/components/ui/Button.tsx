@@ -4,7 +4,7 @@ import type { ButtonProps as AntButtonProps } from "antd";
 import { cva, type VariantProps } from "class-variance-authority";
 import React from 'react';
 import { forwardRef } from "react";
-import { motion } from 'framer-motion';
+import { motion } from 'motion/react';
 
 const MotionAntButton = motion(AntButton) as any;
 

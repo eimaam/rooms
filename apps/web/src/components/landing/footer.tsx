@@ -24,9 +24,6 @@ const Footer = () => {
                 <Link to="/privacy" className="text-content-muted!">
                     Manifesto
                 </Link>
-                <Link to="/privacy" className="text-content-muted!">
-                    Twitter
-                </Link>
             </div>
         </footer>
     )

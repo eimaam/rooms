@@ -1,5 +1,6 @@
 import { Bubbles, CheckCheck, SquareUser, Users, type LucideIcon } from "lucide-react";
 import { Card } from "../ui/Card";
+import { FadeIn, FadeInItem, FadeInStagger } from "../ui/FadeIn";
 import { Typography } from "antd";
 
 const { Title } = Typography;
@@ -51,22 +52,26 @@ const FeatureCard = ({ icon: Icon, title, description }: IFeatureProps) => {
     </Card>
 }
 
+
+
+
 const Features = () => {
     return (
         <section className="w-full space-y-12 px-4 md:px-6 py-24 bg-primary-light">
-            <div>
-
+            <FadeIn>
                 <Title level={2} className="tracking-wide text-center text-content-heading">
                     Different by design
                 </Title>
-            </div>
-            <div className="w-full  flex-wrap md:grid md:grid-cols-4 flex flex-col items-center justify-between gap-4 max-w-5xl mx-auto">
+            </FadeIn>
+            <FadeInStagger className="w-full  flex-wrap md:grid md:grid-cols-4 flex flex-col items-center justify-between gap-4 max-w-5xl mx-auto">
                 {
                     FEATURES_DATA.map((feature, index) => (
-                        <FeatureCard key={index} {...feature} />
+                        <FadeInItem key={index} className="h-full">
+                            <FeatureCard {...feature} />
+                        </FadeInItem>
                     ))
                 }
-            </div>
+            </FadeInStagger>
         </section>
     )
 }
