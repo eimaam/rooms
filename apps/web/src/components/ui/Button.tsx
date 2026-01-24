@@ -9,17 +9,17 @@ import { motion } from 'motion/react';
 const MotionAntButton = motion(AntButton) as any;
 
 const buttonStyles = cva(
-  "!bg-transparent !shadow-none !flex !items-center !rounded-lg !justify-center !gap-2 !font-medium !transition-colors focus:!outline-none focus:!ring-2 focus:ring-ring focus-visible:outline-hidden focus:ring-offset-2 disabled:pointer-events-none disabled:opacity-50",
+  "!bg-transparent !shadow-none !flex !items-center !rounded-lg !justify-center !gap-2 !font-medium !transition-colors focus:!outline-none focus:!ring-2 focus:ring-ring focus-visible:outline-hidden focus:ring-offset-2 disabled:pointer-events-none disabled:!cursor-none disabled:opacity-50",
   {
     variants: {
       variant: {
         default:
-          "!bg-primary !text-white hover:!bg-primary-dark",
+          "border !bg-primary !text-white hover:!bg-primary-dark",
         destructive: "!bg-status-danger !text-white hover:!bg-status-danger/90",
         outline:
           "!border !border-secondary-dark !bg-transparent !text-content-body hover:!bg-secondary hover:!text-content-heading",
         secondary: "!bg-secondary !text-content-body hover:!bg-secondary-dark",
-        ghost: "hover:!bg-secondary !text-content-body",
+        ghost: "border-none! hover:!bg-secondary !text-content-body",
         link: "!text-primary !border-none !shadow-none underline-offset-4 hover:underline",
         filled: "!bg-secondary-dark !text-content-body hover:!bg-secondary-dark/90",
       },

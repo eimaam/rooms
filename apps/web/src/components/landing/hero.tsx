@@ -2,6 +2,7 @@ import { Button } from '@/components/ui/Button';
 import chatMockup from "@/assets/images/chat-mockup.png"
 import { Typography } from 'antd';
 import { FadeIn, FadeInItem, FadeInStagger } from '@/components/ui/FadeIn';
+import { Link } from 'react-router-dom';
 
 const { Title } = Typography;
 
@@ -32,9 +33,11 @@ const Hero = () => {
                         <Button size="lg" >
                             Request an invite
                         </Button>
+                        <Link to="auth">
                         <Button size="lg" variant="secondary">
                             Sign In
                         </Button>
+                        </Link>
                     </div>
                 </FadeInItem>
             </FadeInStagger>

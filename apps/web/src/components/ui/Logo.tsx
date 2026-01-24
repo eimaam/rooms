@@ -9,8 +9,8 @@ interface LogoProps {
 export const Logo: React.FC<LogoProps> = ({ className, size = 'medium', withTitle }) => {
   const sizeClasses = {
     small: 'w-8 h-8',
-    medium: 'w-10 h-10',
-    large: 'w-12 h-12',
+    medium: 'w-8 h-8 md:w-10 md:h-10',
+    large: 'w-10 h-10 md:w-12 md:h-12',
     xlarge: 'w-16 h-16',
     xxlarge: 'w-20 h-20',
   };
