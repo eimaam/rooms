@@ -1,7 +1,18 @@
 export type NodeEnv = 'development' | 'production' | 'test';
 
-export enum NodeEnvEnum {
-    development = 'development',
-    production = 'production',
-    test = 'test',
+export const NodeEnvEnum = {
+    development : 'development',
+    production : 'production',
+    test : 'test',
+}
+
+// user
+export interface IUser {
+    _id: string;
+    email: string;
+    avatarUrl?: string
+    fullName: string;
+    username: string;
+    createdAt: Date;
+    updatedAt: Date;
 }
