@@ -4,11 +4,13 @@ import { Divider } from "antd"
 import { Input } from '@/components/ui/Input'
 import { Button } from '@/components/ui/Button'
 import { DoorOpen, Link } from 'lucide-react'
+import CreateRoomModal from '@/features/room/components/CreateRoomModal'
 
 
 const JoinRoom = () => {
 
     const [username, setUsername] = useState<string>("")
+    const [createRoom, setCreateRoom] = useState<boolean>(false)
 
     return (
         <>
@@ -46,10 +48,12 @@ const JoinRoom = () => {
                 <p>
                     Looking to start a group?
                 </p>
-                <Button variant="ghost">
+                <Button variant="ghost" onClick={() => setCreateRoom(true)}>
                     Create a new room
                 </Button>
             </div>
+            <CreateRoomModal isOpen={createRoom} onClose={() => setCreateRoom(false)} handleCreate={() => { }} />
+            
         </>
     )
 }
