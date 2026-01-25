@@ -135,7 +135,7 @@ export const Modal: React.FC<ModalProps> = ({
 
             {/* Footer */}
             {(footer !== null) && (
-              <div
+              <footer
                 className="mt-4 flex md:flex-row flex-col gap-3 md:justify-end px-3 md:px-4 pt-2 border-t-2 border-secondary"
               >
                 {footer ? footer : (
@@ -144,6 +144,7 @@ export const Modal: React.FC<ModalProps> = ({
                       !showCloseButton ? null :
                         <Button
                           variant="outline"
+                          className='mt-2'
                           onClick={() => {
                             onClose();
                           }}
@@ -153,7 +154,7 @@ export const Modal: React.FC<ModalProps> = ({
                         </Button>
                     }
                     <Button
-                      className={!showCloseButton && `w-full`}
+                      className={cn("mt-2", !showCloseButton && `w-full`)}
                       onClick={(e) => {
                         onConfirm?.(e)
                         antModalProps.onOk?.(e as any)
@@ -165,7 +166,7 @@ export const Modal: React.FC<ModalProps> = ({
                     </Button>
                   </>
                 )}
-              </div>
+              </footer>
             )}
           </motion.div>
         </AntModal>
