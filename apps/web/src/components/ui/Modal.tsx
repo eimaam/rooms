@@ -14,6 +14,7 @@ interface ModalProps extends Omit<AntModalProps, 'open' | 'onCancel' | 'footer' 
   onClose: () => void;
   onConfirm?: (e: React.MouseEvent<HTMLElement, MouseEvent>) => void;
   title?: React.ReactNode;
+  subTitle?: React.ReactNode;
   children: React.ReactNode;
   width?: number | string;
   showCloseButton?: boolean;
@@ -53,6 +54,7 @@ export const Modal: React.FC<ModalProps> = ({
   onClose,
   onConfirm,
   title,
+  subTitle,
   children,
   width = 520,
   showCloseButton = true,
@@ -109,22 +111,36 @@ export const Modal: React.FC<ModalProps> = ({
           >
             {/* Header */}
             {(title || showCloseButton) && (
-              <div className={cn("flex items-center justify-between", title ? "px-3 md:px-4 py-2" : "py-0!")}>
-                {title && (
-                  <h3 className="text-lg font-display font-semibold text-content-heading">
-                    {title}
-                  </h3>
-                )}
-                {showCloseButton && (
-                  <Button
-                    variant="ghost"
-                    size="sm"
-                    onClick={onClose}
-                    className="ml-auto text-content-muted hover:text-content-body p-1"
-                  >
-                    <X size={20} />
-                  </Button>
-                )}
+              <div className={cn('border-b border-secondary', title ? "px-3 md:px-4 py-2" : "py-0!")}>
+
+                <div className={cn("flex items-center justify-between")}>
+                  <div>
+
+                    {title && (
+                      <h3 className="text-lg font-display font-semibold text-content-heading">
+                        {title}
+                      </h3>
+
+                    )}
+
+                  </div>
+                  {showCloseButton && (
+                    <Button
+                      variant="ghost"
+                      size="sm"
+                      onClick={onClose}
+                      className="ml-auto text-content-muted hover:text-content-body p-1"
+                    >
+                      <X size={20} />
+                    </Button>
+                  )}
+                </div>
+                {
+                  subTitle &&
+                  <p className='w-[85%] text-sm text-content-muted'>
+                    {subTitle}
+                  </p>
+                }
               </div>
             )}
 

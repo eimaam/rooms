@@ -24,7 +24,7 @@ const buttonStyles = cva(
         filled: "!bg-secondary-dark !text-content-body hover:!bg-secondary-dark/90",
       },
       size: {
-        default: "!h-8.5 !px-4 !py-2",
+        default: "!min-h-8.5 !px-4 !py-2",
         sm: "!h-8 !px-3 !text-xs",
         lg: "h-10! px-6 md:!h-12 md:!px-8 text-sm! md:text-base!",
         icon: "!h-10 !w-10",
