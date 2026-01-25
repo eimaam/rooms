@@ -100,7 +100,6 @@ export const Form = <Values extends Record<string, unknown> = Record<string, unk
   );
 };
 
-// FormItem component
 export const FormItem = ({
   className,
   variant,
@@ -132,7 +131,7 @@ export const FormLabel = ({
   ...props
 }: React.LabelHTMLAttributes<HTMLLabelElement>) => (
   <label
-    className={cn("block text-sm font-medium text-content-body mb-1", className)}
+    className={cn("block text-sm font-medium text-content-body mb-1.5", className)}
     {...props}
   >
     {children}

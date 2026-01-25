@@ -12,6 +12,7 @@ type ModalVariant = 'default' | 'success' | 'warning' | 'danger' | 'info';
 interface ModalProps extends Omit<AntModalProps, 'open' | 'onCancel' | 'footer' | 'closable' | 'centered' | 'width' | 'maskClosable' | 'mask' | 'destroyOnClose'> {
   isOpen: boolean;
   onClose: () => void;
+  onConfirm?: (e: React.MouseEvent<HTMLElement, MouseEvent>) => void;
   title?: React.ReactNode;
   children: React.ReactNode;
   width?: number | string;
@@ -50,6 +51,7 @@ const modalVariants: Variants = {
 export const Modal: React.FC<ModalProps> = ({
   isOpen,
   onClose,
+  onConfirm,
   title,
   children,
   width = 520,
@@ -99,7 +101,7 @@ export const Modal: React.FC<ModalProps> = ({
             exit="exit"
             variants={modalVariants}
             className={cn(
-              'bg-surface-base py-2 rounded-2xl shadow-xl',
+              'bg-surface-base py-4! p-2 rounded-2xl shadow-xl',
               'border',
               getVariantStyles(),
               className
@@ -107,7 +109,7 @@ export const Modal: React.FC<ModalProps> = ({
           >
             {/* Header */}
             {(title || showCloseButton) && (
-              <div className="flex items-center justify-between px-3 md:px-4 py-4 border-b border-secondary">
+              <div className={cn("flex items-center justify-between", title ? "px-3 md:px-4 py-2" : "py-0!")}>
                 {title && (
                   <h3 className="text-lg font-display font-semibold text-content-heading">
                     {title}
@@ -118,7 +120,7 @@ export const Modal: React.FC<ModalProps> = ({
                     variant="ghost"
                     size="sm"
                     onClick={onClose}
-                    className="text-content-muted hover:text-content-body p-1"
+                    className="ml-auto text-content-muted hover:text-content-body p-1"
                   >
                     <X size={20} />
                   </Button>
@@ -132,11 +134,37 @@ export const Modal: React.FC<ModalProps> = ({
             </div>
 
             {/* Footer */}
-            {footer && (
+            {(footer !== null) && (
               <div
-                className="mt-4 flex flex-col-reverse gap-2 sm:flex-row sm:justify-end sm:gap-2 px-3 md:px-4 py-4 border-t border-secondary"
+                className="mt-4 flex md:flex-row flex-col gap-3 md:justify-end px-3 md:px-4 pt-2 border-t-2 border-secondary"
               >
-                {footer}
+                {footer ? footer : (
+                  <>
+                    {
+                      !showCloseButton ? null :
+                        <Button
+                          variant="outline"
+                          onClick={() => {
+                            onClose();
+                          }}
+                          {...(antModalProps.cancelButtonProps as any)}
+                        >
+                          {antModalProps.cancelText || 'Cancel'}
+                        </Button>
+                    }
+                    <Button
+                      className={!showCloseButton && `w-full`}
+                      onClick={(e) => {
+                        onConfirm?.(e)
+                        antModalProps.onOk?.(e as any)
+                      }
+                      }
+                      {...(antModalProps.okButtonProps as any)}
+                    >
+                      {antModalProps.okText || 'OK'}
+                    </Button>
+                  </>
+                )}
               </div>
             )}
           </motion.div>

@@ -19,14 +19,14 @@ const buttonStyles = cva(
         outline:
           "!border !border-secondary-dark !bg-transparent !text-content-body hover:!bg-secondary hover:!text-content-heading",
         secondary: "!bg-secondary !text-content-body hover:!bg-secondary-dark",
-        ghost: "border-none! hover:!bg-secondary !text-content-body",
-        link: "!text-primary !border-none !shadow-none underline-offset-4 hover:underline",
+        ghost: "focus:ring-0! focus:outline-none! focus:border-0! border-none! hover:!bg-secondary !text-content-body",
+        link: "focus:ring-0! !text-primary !border-none !shadow-none underline-offset-4 hover:underline",
         filled: "!bg-secondary-dark !text-content-body hover:!bg-secondary-dark/90",
       },
       size: {
-        default: "!h-10 !px-4 !py-2",
+        default: "!h-8.5 !px-4 !py-2",
         sm: "!h-8 !px-3 !text-xs",
-        lg: "!h-12 !px-8 !text-base",
+        lg: "h-10! px-6 md:!h-12 md:!px-8 text-sm! md:text-base!",
         icon: "!h-10 !w-10",
       },
       fullWidth: {
