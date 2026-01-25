@@ -3,10 +3,14 @@ import chatMockup from "@/assets/images/chat-mockup.png"
 import { Typography } from 'antd';
 import { FadeIn, FadeInItem, FadeInStagger } from '@/components/ui/FadeIn';
 import { Link } from 'react-router-dom';
+import { useIsAuth } from '@/features/auth/hooks/useAuth';
 
 const { Title } = Typography;
 
 const Hero = () => {
+
+    const isAuthenticated = useIsAuth()
+
     return (
         <section className="flex flex-col items-center">
             <FadeInStagger className='mt-12 flex flex-col items-center text-center gap-4 bg-transparent!'>
@@ -33,11 +37,20 @@ const Hero = () => {
                         <Button size="lg" >
                             Request an invite
                         </Button>
-                        <Link to="auth">
+                        {
+isAuthenticated ?
+                            <Link to="rooms">
+                        <Button size="lg" variant="secondary">
+                            Go to Rooms
+                        </Button>
+                        </Link>
+                        :
+                            <Link to="auth">
                         <Button size="lg" variant="secondary">
                             Sign In
                         </Button>
                         </Link>
+                        }
                     </div>
                 </FadeInItem>
             </FadeInStagger>

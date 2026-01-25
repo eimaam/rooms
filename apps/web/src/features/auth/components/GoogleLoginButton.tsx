@@ -1,10 +1,21 @@
 import { Button } from '@/components/ui/Button'
-
+import { useAuthActions } from '../hooks/useAuth'
+import { redirect, useNavigate } from 'react-router-dom'
+import { toast } from "react-next-toast"
 
 export const GoogleLoginButton = () => {
-    
-    const handleLogin = () => {
-        console.log("google login..")
+    const navigate = useNavigate()
+    const { login } = useAuthActions()
+
+    const handleLogin = async () => {
+        try {
+            
+            const response = await login("hello@joinrooms.xyz")
+            toast.success("Welcome back 👋 ")
+            return navigate("/rooms")
+        } catch (error) {
+            toast.error("We experienced a problem sining you in. please try again")
+        }
     }
 
     return (
